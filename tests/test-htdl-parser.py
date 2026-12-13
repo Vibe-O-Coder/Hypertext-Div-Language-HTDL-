@@ -10,9 +10,9 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import harness  # noqa: E402
+_spec = importlib.util.spec_from_file_location('htdl_harness', Path(__file__).with_name('harness.py'))
+harness = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(harness)
 preparation = harness.assisscript_test('test-buffer-preallocation.py')
 base = preparation.base
 ROOT = harness.REPO
