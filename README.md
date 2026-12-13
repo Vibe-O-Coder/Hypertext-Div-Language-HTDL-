@@ -24,6 +24,12 @@ movimento físico no [SansSCript](https://github.com/Vibe-O-Coder/SansSCript-SSC
 - **Implementação:** [`std/htdl.assis`](std/htdl.assis), escrita em AssisScript.
   Valida UTF-8, a gramática e o catálogo 0.1 (23 tipos) antes de ativar; faz
   recuperação de erros para editor (`inspect`/`Diagnostics`) sem ativar o rascunho.
+- **HTDL 0.2:** documentos com `version="0.2"` ganham 22 tipos parecidos com os
+  do HTML: ênfase, negrito, código, `span`, quebra de linha, separador, citação,
+  texto pré-formatado, tabelas, figuras com legenda, `article`, `aside`,
+  `details`/`summary`, `select`/`option`, `textarea` e `presentation` para ligar
+  FluxStyle e SansSCript. Veja [docs/HTDL-0.2.md](docs/HTDL-0.2.md) e o
+  [exemplo](exemplos/60_documento_02.htdl).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-htdl.md](docs/BIBLIOTECA-htdl.md).
 - **Contratos:** [catálogo 0.1](docs/PERFIL-HTDL-CATALOGO-V1.md) e
   [recuperação no editor](docs/RECUPERACAO-HTDL-EDITOR-V1.md).
@@ -59,6 +65,7 @@ make -C ../AssisScript -B bin/assis
 python3 tests/test-htdl-parser.py
 python3 tests/test-htdl-catalog.py
 python3 tests/test-htdl-recovery.py
+python3 tests/test-htdl-02.py
 ```
 
 `ASSISSCRIPT_ROOT` aponta para outro checkout, se ele não estiver ao lado deste.
