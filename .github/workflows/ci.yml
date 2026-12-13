@@ -1,0 +1,28 @@
+name: HTDL
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilador AssisScript (master)
+        uses: actions/checkout@v4
+        with:
+          repository: Vibe-O-Coder/AssisScript
+          ref: master
+          path: .assisscript
+      - run: make -C .assisscript -B bin/assis
+      - name: Testes HTDL
+        env:
+          ASSISSCRIPT_ROOT: ${{ github.workspace }}/.assisscript
+        run: |
+          python3 tests/test-htdl-parser.py
+          python3 tests/test-htdl-catalog.py
+          python3 tests/test-htdl-recovery.py
+      - name: Exemplos compilam com este std/htdl.assis
+        env:
+          ASSIS_PATH: ${{ github.workspace }}
+        run: |
+          for f in exemplos/*.assis tools/htdl-check.assis; do .assisscript/bin/assis check "$f" || exit 1; done
