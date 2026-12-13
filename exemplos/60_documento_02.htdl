@@ -1,0 +1,34 @@
+<div type="document" version="0.2" lang="pt-BR">
+  <div type="head">
+    <div type="title">Cardápio do café</div>
+    <div type="presentation" src="cardapio.fxs" language="fluxstyle"></div>
+  </div>
+  <div type="body">
+    <div type="header"><div type="heading" level="1" id="topo">Café <div type="emphasis">Assis</div></div></div>
+    <div type="main">
+      <div type="article">
+        <div type="paragraph">Tudo feito na hora. Pergunte pelo <div type="strong">café do dia</div>.<div type="break"></div>Pedidos online usam o formulário abaixo.</div>
+        <div type="table" id="precos">
+          <div type="caption">Preços</div>
+          <div type="row"><div type="header-cell">Bebida</div><div type="header-cell">Preço</div></div>
+          <div type="row"><div type="cell">Espresso</div><div type="cell">R$ 5</div></div>
+          <div type="row"><div type="cell">Cappuccino</div><div type="cell">R$ 9</div></div>
+        </div>
+        <div type="separator"></div>
+        <div type="quote" cite="https://example.org/avaliacoes"><div type="paragraph">O melhor café da rua.</div></div>
+        <div type="details"><div type="summary">Ingredientes</div><div type="paragraph">Café torrado aqui, leite integral.</div></div>
+      </div>
+      <div type="aside" a11y-label="Dica"><div type="paragraph">Use <div type="code">?tamanho=grande</div> no pedido.</div></div>
+      <div type="form" a11y-label="Pedido">
+        <div type="label" for="bebida">Bebida</div>
+        <div type="select" id="bebida" name="bebida" required="true">
+          <div type="option" value="espresso" selected="true">Espresso</div>
+          <div type="option" value="cappuccino">Cappuccino</div>
+        </div>
+        <div type="textarea" name="observacoes" a11y-label="Observações" placeholder="Sem açúcar, por favor"></div>
+        <div type="button" action="submit">Pedir</div>
+      </div>
+    </div>
+    <div type="footer"><div type="paragraph"><div type="link" href="#topo">Voltar ao topo</div></div></div>
+  </div>
+</div>

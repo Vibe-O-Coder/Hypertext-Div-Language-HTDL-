@@ -1,5 +1,9 @@
 # htdl — parser HTDL e catálogo estático
 
+Continuação de 13/12/2026: `stage_catalog`/`load_catalog`/`inspect` aceitam
+também documentos `version="0.2"`, com 22 tipos novos parecidos com os do HTML
+(IDs 24 a 45), descritos em [HTDL 0.2](HTDL-0.2.md).
+
 Continuação de 02/11/2026: `stage_catalog`/`load_catalog` validam os 23 tipos
 do catálogo 0.1 e suas relações estáticas. `inspect` e `Diagnostics` oferecem
 recuperação de erros semânticos e sintáticos para LSP/VS Code sem ativar a fonte
