@@ -30,6 +30,14 @@ movimento físico no [SansSCript](https://github.com/Vibe-O-Coder/SansSCript-SSC
   `details`/`summary`, `select`/`option`, `textarea` e `presentation` para ligar
   FluxStyle e SansSCript. Veja [docs/HTDL-0.2.md](docs/HTDL-0.2.md) e o
   [exemplo](exemplos/60_documento_02.htdl).
+- **HTDL 0.3:** documentos com `version="0.3"` ganham mais 18 tipos: `video`,
+  `audio` e `track` (com a regra de privacidade de nunca tocar som sozinho),
+  listas de definição, `dialog`, `group`/`legend`, `progress`, `meter` e
+  inline semântico (`mark`, `small`, `abbreviation`, `time`, `subscript`,
+  `superscript`, `keyboard`). Formulários ganham tipos de `input` (e-mail, data,
+  faixa, `radio` e outros) e validação (`min`, `max`, `step`, `min-length`,
+  `max-length`). Veja [docs/HTDL-0.3.md](docs/HTDL-0.3.md) e o
+  [exemplo](exemplos/61_documento_03.htdl).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-htdl.md](docs/BIBLIOTECA-htdl.md).
 - **Contratos:** [catálogo 0.1](docs/PERFIL-HTDL-CATALOGO-V1.md) e
   [recuperação no editor](docs/RECUPERACAO-HTDL-EDITOR-V1.md).
@@ -66,6 +74,7 @@ python3 tests/test-htdl-parser.py
 python3 tests/test-htdl-catalog.py
 python3 tests/test-htdl-recovery.py
 python3 tests/test-htdl-02.py
+python3 tests/test-htdl-03.py
 ```
 
 `ASSISSCRIPT_ROOT` aponta para outro checkout, se ele não estiver ao lado deste.
