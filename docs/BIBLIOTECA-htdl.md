@@ -1,5 +1,9 @@
 # htdl — parser HTDL e catálogo estático
 
+Continuação de 14/12/2026 (0.4): `version="0.4"` acrescenta `source` (64) e
+`canvas` (65), as chaves `width` (51) e `height` (52) e `input` time/color;
+veja [HTDL 0.4](HTDL-0.4.md).
+
 Continuação de 14/12/2026: documentos `version="0.3"` ganham 18 tipos (IDs 46
 a 63: mídia, listas de definição, `dialog`, `group`, medidores e inline
 semântico) e 14 atributos (chaves 37 a 50), descritos em [HTDL 0.3](HTDL-0.3.md).

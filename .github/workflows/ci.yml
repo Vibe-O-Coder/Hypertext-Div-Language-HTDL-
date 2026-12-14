@@ -23,6 +23,7 @@ jobs:
           python3 tests/test-htdl-recovery.py
           python3 tests/test-htdl-02.py
           python3 tests/test-htdl-03.py
+          python3 tests/test-htdl-04.py
       - name: Exemplos compilam com este std/htdl.assis
         env:
           ASSIS_PATH: ${{ github.workspace }}

@@ -38,6 +38,10 @@ movimento físico no [SansSCript](https://github.com/Vibe-O-Coder/SansSCript-SSC
   faixa, `radio` e outros) e validação (`min`, `max`, `step`, `min-length`,
   `max-length`). Veja [docs/HTDL-0.3.md](docs/HTDL-0.3.md) e o
   [exemplo](exemplos/61_documento_03.htdl).
+- **HTDL 0.4:** `source` para várias fontes de mídia, `canvas` para desenhar,
+  `width`/`height` declarados e `input` de hora e cor. Veja
+  [docs/HTDL-0.4.md](docs/HTDL-0.4.md). Componentes próprios estão em
+  [proposta](docs/PROPOSTA-COMPONENTES.md).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-htdl.md](docs/BIBLIOTECA-htdl.md).
 - **Contratos:** [catálogo 0.1](docs/PERFIL-HTDL-CATALOGO-V1.md) e
   [recuperação no editor](docs/RECUPERACAO-HTDL-EDITOR-V1.md).
@@ -75,6 +79,7 @@ python3 tests/test-htdl-catalog.py
 python3 tests/test-htdl-recovery.py
 python3 tests/test-htdl-02.py
 python3 tests/test-htdl-03.py
+python3 tests/test-htdl-04.py
 ```
 
 `ASSISSCRIPT_ROOT` aponta para outro checkout, se ele não estiver ao lado deste.

@@ -156,6 +156,9 @@ descrição ou nome acessível faltando.
 
 ## O que ainda não está aqui
 
+A [0.4](HTDL-0.4.md) já trouxe `canvas`, várias fontes de mídia e `input` de
+hora e cor. Continuam em aberto:
+
 - Componentes próprios (algo como os custom elements do HTML), para cada site
   definir os seus tipos a partir dos existentes. É a peça de customização que
   falta, e precisa de decisão sobre como um tipo novo herda regras e

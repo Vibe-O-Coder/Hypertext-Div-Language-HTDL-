@@ -221,7 +221,7 @@ class HTDL03(catalog.Catalog):
     def test_query_and_version_api(self):
         literal = catalog.bootstrap.literal(document(ALL))
         self.accepted(catalog.bootstrap.PREFIX + catalog.bootstrap.main(
-            'own s:documents::Store=try_new documents::Store(400000,2000,100);assert(htdl::max_kind()==63);'
+            'own s:documents::Store=try_new documents::Store(400000,2000,100);assert(htdl::max_kind()==65);'
             f'assert(htdl::load_catalog(s,1,{literal}).code==0);'
             '{borrow d:documents::Document=s.active_document();'
             'assert(htdl::version(d.nodes())==3 && htdl::version_03(d.nodes()) && !htdl::version_02(d.nodes()));'
@@ -231,7 +231,7 @@ class HTDL03(catalog.Catalog):
             'val v:doctree::NodeId=htdl::query(d.nodes(),46,utf8(""),new doctree::NodeId());'
             'assert(htdl::value_equals(d.nodes(),htdl::attribute(d.nodes(),v,37),utf8("capa.png")));'
             'assert(!doctree::absent(htdl::query(d.nodes(),63,utf8(""),new doctree::NodeId())));'
-            'assert(doctree::absent(htdl::query(d.nodes(),64,utf8(""),new doctree::NodeId())));'
+            'assert(doctree::absent(htdl::query(d.nodes(),66,utf8(""),new doctree::NodeId())));'
             'assert(doctree::absent(htdl::attribute(d.nodes(),v,51)));}'))
 
 

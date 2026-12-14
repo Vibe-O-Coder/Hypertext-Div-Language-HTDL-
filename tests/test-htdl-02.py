@@ -74,7 +74,7 @@ class HTDL02(catalog.Catalog):
         for body in [TABLE, element('separator'), p(element('strong', 'x')), DETAILS]:
             self.parse(document(body, version='0.1'), 203)
         self.parse(document('', HEAD, version='0.1'), 203)
-        self.parse(document(element('heading', 'X', 'level="1"'), version='0.4'), 200)
+        self.parse(document(element('heading', 'X', 'level="1"'), version='0.5'), 200)
 
     def test_content_models(self):
         cases = [
@@ -138,12 +138,12 @@ class HTDL02(catalog.Catalog):
     def test_query_accepts_new_type_ids(self):
         literal = catalog.bootstrap.literal(document(TABLE + FIGURE))
         self.accepted(catalog.bootstrap.PREFIX + catalog.bootstrap.main(
-            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==63);'
+            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==65);'
             f'assert(htdl::load_catalog(s,1,{literal}).code==0);'
             '{borrow d:documents::Document=s.active_document();'
             'val cell:doctree::NodeId=htdl::query(d.nodes(),35,utf8(""),new doctree::NodeId());'
             'assert(!doctree::absent(cell) && htdl::kind(d.nodes(),cell)==35 && htdl::version_02(d.nodes()));'
-            'assert(doctree::absent(htdl::query(d.nodes(),64,utf8(""),new doctree::NodeId())));}'))
+            'assert(doctree::absent(htdl::query(d.nodes(),66,utf8(""),new doctree::NodeId())));}'))
 
 
 if __name__ == '__main__':
