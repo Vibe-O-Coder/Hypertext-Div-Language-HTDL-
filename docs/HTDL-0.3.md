@@ -116,7 +116,9 @@ uma `definition`; vários termos seguidos podem dividir uma definição, como no
   passar de `max-length`.
 - `radio` precisa de `name`. Botões `radio` com o mesmo `name` no mesmo `form`
   formam um grupo, então o nome repetido é permitido entre eles (e só entre eles).
-  `checked` vale em `checkbox` e `radio`.
+  `checked` vale em `checkbox` e `radio`, e só um `radio` de cada grupo pode vir
+  com `checked="true"` (senão H206). Fora de um `form`, o grupo é o nome no
+  documento.
 - `select multiple="true"` aceita várias opções com `selected="true"`.
 
 O parser valida a declaração. Conferir o que a pessoa digitou contra essas
@@ -161,6 +163,5 @@ descrição ou nome acessível faltando.
 - `canvas` ou uma superfície de desenho para o AssisWeb e o SansSCript.
 - `input` de arquivo, cor e hora, e `pattern` (exigiria uma linguagem de padrões).
 - Mais de uma fonte por mídia (`source`) e imagens responsivas.
-- Conferir que só um `radio` de cada grupo vem marcado.
 - Mostrar os tipos novos: o leitor e o frame do navegador ainda são da 0.1, e
   essa parte está sendo feita no AssisBrowser.

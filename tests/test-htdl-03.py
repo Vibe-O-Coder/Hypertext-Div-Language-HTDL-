@@ -186,6 +186,15 @@ class HTDL03(catalog.Catalog):
             (element('input', '', 'kind="password" min-length="12" a11y-label="Senha"'), 0),
             (element('input', '', 'kind="radio" a11y-label="Sem nome"'), 206),
             (element('input', '', 'kind="email" checked="true" a11y-label="E"'), 206),
+            (form(element('input', '', 'kind="radio" name="x" checked="true" a11y-label="A"') +
+                  element('input', '', 'kind="radio" name="x" checked="true" a11y-label="B"')), 206),
+            (element('input', '', 'kind="radio" name="x" checked="true" a11y-label="A"') +
+             element('input', '', 'kind="radio" name="x" checked="true" a11y-label="B"'), 206),
+            (form(element('input', '', 'kind="radio" name="x" checked="true" a11y-label="A"')) +
+             form(element('input', '', 'kind="radio" name="x" checked="true" a11y-label="B"')), 0),
+            (form(element('input', '', 'kind="radio" name="x" checked="true" a11y-label="A"') +
+                  element('input', '', 'kind="radio" name="y" checked="true" a11y-label="B"') +
+                  element('input', '', 'kind="radio" name="x" checked="false" a11y-label="C"')), 0),
             (form(element('input', '', 'kind="radio" name="x" a11y-label="A"') + element('input', '', 'name="x" a11y-label="B"')), 205),
             (form(element('select', element('option', 'a', 'selected="true"') + element('option', 'b', 'selected="true"'),
                           'name="s" multiple="false" a11y-label="S"')), 206),
