@@ -534,6 +534,9 @@ final class Parser{
             if(doctree::absent(level) || value_size(t,level)!=1 || value_byte(t,level,0)<49 || value_byte(t,level,0)>54){self.invalid(t,n,206);return;}}
         if((k==3 || k==8 || k==20 || k==38 || k==42 || k==44 || ((k==9 || k==17) && doctree::absent(attribute(t,n,10)))) && !self.has_text(t,n,k==9 || k==17)){self.invalid(t,n,206);return;}
         if(k==24 && (!self.address(t,attribute(t,n,13),false) || doctree::absent(attribute(t,n,31)))){self.invalid(t,n,206);return;}
+        if(k==24){val src:doctree::NodeId=attribute(t,n,13);
+            // Fragments never identify part of an FS/SSC resource (draft 15, section 2).
+            for(let i:int=0;i<value_size(t,src);i++){if(!self.spend(t,src)){return;}if(value_byte(t,src,i)==35){self.invalid(t,src,206);return;}}}
         if(k==17 && v2 && !doctree::absent(self.ancestor(t,n,17))){self.invalid(t,n,204);return;}
         if(k==38 && parent_kind!=33 && parent_kind!=37){self.invalid(t,n,204);return;}
         if(k==42 && parent_kind!=41){self.invalid(t,n,204);return;}

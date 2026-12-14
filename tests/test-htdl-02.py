@@ -58,6 +58,18 @@ class HTDL02(catalog.Catalog):
         self.parse(source, oracle=True)
         self.assertEqual(self.inspect(source), ([], 0))
 
+    def test_reference_corpus_from_the_drafts(self):
+        # Cenários H01/H02 e documentos 0.2 dos rascunhos de 27/10/2026 (docs/rascunhos/exemplos).
+        corpus = catalog.ROOT / 'docs/rascunhos/exemplos'
+        expected = {'ola.htdl': 0, 'contador/index.htdl': 0, 'conformidade/context.htdl': 0,
+                    'paineis/index.htdl': 0, 'fluxstyle/index.htdl': 0, 'leitura/index.htdl': 0,
+                    'conformidade/invalid/presentation-in-0.1.htdl': 203,
+                    'conformidade/invalid/missing-type.htdl': 201}
+        self.assertEqual(sorted(str(p.relative_to(corpus)).replace('\\', '/') for p in corpus.rglob('*.htdl')), sorted(expected))
+        for name, code in expected.items():
+            with self.subTest(name=name):
+                self.parse((corpus / name).read_text(encoding='utf-8'), code)
+
     def test_version_01_keeps_rejecting_new_types_and_attributes(self):
         for body in [TABLE, element('separator'), p(element('strong', 'x')), DETAILS]:
             self.parse(document(body, version='0.1'), 203)
@@ -110,6 +122,7 @@ class HTDL02(catalog.Catalog):
         for head, code in [(HEAD.replace('language="ssc"', 'language="css"'), 206),
                            ('<div type="title">T</div>' + element('presentation', '', 'language="fluxstyle"'), 206),
                            ('<div type="title">T</div>' + element('presentation', '', 'src="a.fxs"'), 206),
+                           ('<div type="title">T</div>' + element('presentation', '', 'src="a.fxs#parte" language="fluxstyle"'), 206),
                            ('<div type="title">T</div>' + element('presentation', '', 'src="a.fxs" language="fluxstyle" id="x"'), 203),
                            ('<div type="title">T</div>' + element('presentation', 'x', 'src="a.fxs" language="fluxstyle"'), 204)]:
             with self.subTest(head=head):

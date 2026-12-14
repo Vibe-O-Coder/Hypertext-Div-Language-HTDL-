@@ -13,6 +13,17 @@ Como no resto do HTDL, a gramática é estrita: cada tipo tem um modelo de conte
 e um documento que o quebra nunca é ativado. Não existe o "conserto" automático
 do HTML.
 
+## Relação com os rascunhos
+
+O [rascunho 15](rascunhos/docs/15-htdl-0.2-e-carregamento.md) definia a 0.2 só
+como a 0.1 mais `presentation`. Essa parte segue o rascunho e o simulador HTDL Lab
+ao pé da letra: vazio, só no `head`, `src` sem fragmento e `language` igual a
+`fluxstyle` ou `ssc`. Os documentos 0.2 dos exemplos dos rascunhos (`contexto`,
+`painéis`, `fluxstyle`, `leitura`) são aceitos, e os cenários negativos H01 e H02
+dão H201 e H203, como o catálogo de cenários espera. Isso é verificado em
+`test_reference_corpus_from_the_drafts`. Os outros 21 tipos são uma extensão nova,
+pedida para aproximar o HTDL do HTML, e não estavam nos rascunhos.
+
 ## Tipos novos
 
 | ID | Tipo | Equivalente HTML | Conteúdo | Atributos próprios |
