@@ -138,7 +138,7 @@ class HTDL02(catalog.Catalog):
     def test_query_accepts_new_type_ids(self):
         literal = catalog.bootstrap.literal(document(TABLE + FIGURE))
         self.accepted(catalog.bootstrap.PREFIX + catalog.bootstrap.main(
-            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==65);'
+            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==67);'
             f'assert(htdl::load_catalog(s,1,{literal}).code==0);'
             '{borrow d:documents::Document=s.active_document();'
             'val cell:doctree::NodeId=htdl::query(d.nodes(),35,utf8(""),new doctree::NodeId());'

@@ -156,13 +156,11 @@ descrição ou nome acessível faltando.
 
 ## O que ainda não está aqui
 
-A [0.4](HTDL-0.4.md) já trouxe `canvas`, várias fontes de mídia e `input` de
-hora e cor. Continuam em aberto:
+A [0.4](HTDL-0.4.md) já trouxe componentes próprios, `canvas`, várias fontes de
+mídia e `input` de hora e cor. A lista abaixo é de quando a 0.3 saiu:
 
 - Componentes próprios (algo como os custom elements do HTML), para cada site
-  definir os seus tipos a partir dos existentes. É a peça de customização que
-  falta, e precisa de decisão sobre como um tipo novo herda regras e
-  acessibilidade.
+  definir os seus tipos a partir dos existentes.
 - `canvas` ou uma superfície de desenho para o AssisWeb e o SansSCript.
 - `input` de arquivo, cor e hora, e `pattern` (exigiria uma linguagem de padrões).
 - Mais de uma fonte por mídia (`source`) e imagens responsivas.

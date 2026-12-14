@@ -107,14 +107,14 @@ class HTDL04(catalog.Catalog):
     def test_query_and_version_api(self):
         literal = catalog.bootstrap.literal(document(ALL))
         self.accepted(catalog.bootstrap.PREFIX + catalog.bootstrap.main(
-            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==65);'
+            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==67);'
             f'assert(htdl::load_catalog(s,1,{literal}).code==0);'
             '{borrow d:documents::Document=s.active_document();'
             'assert(htdl::version(d.nodes())==4 && htdl::version_04(d.nodes()) && !htdl::version_03(d.nodes()));'
             'val c:doctree::NodeId=htdl::query(d.nodes(),65,utf8(""),new doctree::NodeId());'
             'assert(htdl::value_equals(d.nodes(),htdl::attribute(d.nodes(),c,51),utf8("640")));'
             'assert(!doctree::absent(htdl::query(d.nodes(),64,utf8(""),new doctree::NodeId())));'
-            'assert(doctree::absent(htdl::query(d.nodes(),66,utf8(""),new doctree::NodeId())));}'))
+            'assert(doctree::absent(htdl::query(d.nodes(),68,utf8(""),new doctree::NodeId())));}'))
 
 
 if __name__ == '__main__':

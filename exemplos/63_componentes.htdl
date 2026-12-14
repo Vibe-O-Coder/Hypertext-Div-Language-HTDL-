@@ -1,0 +1,45 @@
+<div type="document" version="0.4" lang="pt-BR">
+  <div type="head">
+    <div type="title">Cafeteria Viçosa</div>
+    <!-- Um componente é um molde: um nome x-*, o tipo do catálogo em que ele
+         se baseia e os lugares (slot) onde entra o conteúdo de quem usa. -->
+    <div type="component" name="x-produto" base="article">
+      <div type="heading" level="3"><div type="slot" name="nome"></div></div>
+      <div type="paragraph" class="preco"><div type="slot" name="preco"></div></div>
+      <div type="slot" name="detalhes">
+        <div type="paragraph">Pergunte no balcão.</div>
+      </div>
+    </div>
+    <!-- Componentes podem usar outros componentes (sem recursão). -->
+    <div type="component" name="x-aviso" base="aside">
+      <div type="paragraph"><div type="strong">Aviso:</div> <div type="slot" name="texto"></div></div>
+    </div>
+    <div type="component" name="x-secao" base="section">
+      <div type="heading" level="2"><div type="slot" name="titulo"></div></div>
+      <div type="slot" name="conteudo"></div>
+      <div type="x-aviso"><div type="slot" name="texto">Preços válidos hoje.</div></div>
+    </div>
+  </div>
+  <div type="body">
+    <div type="main">
+      <div type="heading" level="1">Cardápio</div>
+      <div type="x-secao" a11y-label="Bebidas quentes">
+        <div type="slot" name="titulo">Bebidas quentes</div>
+        <div type="slot" name="conteudo">
+          <div type="x-produto" a11y-label="Café coado" class="destaque">
+            <div type="slot" name="nome">Café coado</div>
+            <div type="slot" name="preco">R$ 5,00</div>
+          </div>
+          <div type="x-produto" a11y-label="Chá de capim-santo">
+            <div type="slot" name="nome">Chá de <div type="emphasis">capim-santo</div></div>
+            <div type="slot" name="preco">R$ 4,00</div>
+            <div type="slot" name="detalhes">
+              <div type="paragraph">Feito com folhas da serra.</div>
+              <div type="list"><div type="item"><div type="paragraph">Sem açúcar</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

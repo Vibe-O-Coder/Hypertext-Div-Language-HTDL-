@@ -1,6 +1,8 @@
 # Proposta: componentes próprios no HTDL
 
-Estado: **proposta**, nada implementado. Precisa da decisão do Hugo.
+Estado: **implementado na [HTDL 0.4](HTDL-0.4.md#componentes-próprios)** em
+14/12/2026, com as decisões abaixo tomadas pela opção recomendada. O Hugo
+confirma antes do merge. A regra 6 (arquivo compartilhado) ficou para depois.
 
 ## O problema
 
@@ -48,11 +50,13 @@ Regras propostas:
    `presentation` (`<div type="components" src="loja.htdc">`), para virar uma
    biblioteca de design do site.
 
-## Decisões em aberto
+## Decisões (eram as questões em aberto)
 
-- Nomes: `component`/`slot`/`base` ou algo em português?
-- Expandir no parser (o motor só vê tipos do catálogo) ou manter `x-*` na árvore
-  e deixar o motor saber da base? A primeira opção é mais simples para o motor e
-  para o FluxStyle; a segunda guarda o nome do componente para as ferramentas.
-- Componentes podem usar outros componentes? Propor sim, sem recursão, com
-  limite de profundidade.
+- Nomes: **`component`/`slot`/`base`**, em inglês como o resto do catálogo.
+- **Expandir no parser.** O motor e o FluxStyle só veem tipos do catálogo, e o
+  nome do componente fica guardado no elemento expandido (chave 54), então as
+  ferramentas não perdem essa informação. Junta as vantagens das duas opções.
+- Componentes **podem usar outros**, sem recursão, com até 8 níveis.
+- Mudança em relação à regra 4: o `slot` não declara se aceita texto ou blocos.
+  O que ele aceita vem do lugar onde está no molde, porque a árvore expandida é
+  conferida como qualquer outra. Um `slot` do molde pode ter conteúdo padrão.
