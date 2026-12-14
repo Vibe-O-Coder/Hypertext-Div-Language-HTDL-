@@ -116,8 +116,8 @@ alvo ou controle sem nome acessível.
 
 ## O que ainda não está aqui
 
-Mídia (`video`, `audio`), listas de definição, `dialog`, formulários com
-validação de envio e o carregamento real de `presentation` ficam para as
-próximas versões. O código do navegador que ainda vive no AssisScript continua
-lendo documentos 0.1; ensinar o leitor e o frame a mostrar os tipos novos é a
-próxima etapa.
+Mídia (`video`, `audio`), listas de definição, `dialog` e formulários com
+validação chegaram na [0.3](HTDL-0.3.md). O carregamento real de
+`presentation` continua com o navegador. O código do navegador que ainda vive no
+AssisScript continua lendo documentos 0.1; ensinar o leitor e o frame a mostrar
+os tipos novos é a próxima etapa.

@@ -1,5 +1,10 @@
 # htdl — parser HTDL e catálogo estático
 
+Continuação de 14/12/2026: documentos `version="0.3"` ganham 18 tipos (IDs 46
+a 63: mídia, listas de definição, `dialog`, `group`, medidores e inline
+semântico) e 14 atributos (chaves 37 a 50), descritos em [HTDL 0.3](HTDL-0.3.md).
+`htdl::version(tree)` devolve 1, 2 ou 3.
+
 Continuação de 13/12/2026: `stage_catalog`/`load_catalog`/`inspect` aceitam
 também documentos `version="0.2"`, com 22 tipos novos parecidos com os do HTML
 (IDs 24 a 45), descritos em [HTDL 0.2](HTDL-0.2.md).
