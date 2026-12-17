@@ -207,6 +207,24 @@ class HTDL06(catalog.Catalog):
         self.check(library(PRODUTO).replace('</div></div>', '</div>', 1)[:-6], 102)
         self.check('a' * 262145, 401)
 
+    def test_library_links_lists_src_without_catalog_rules(self):
+        page = catalog.bootstrap.literal(document(element('x-produto', slot('nome', 'x')),
+                                                  TITLE + link('a.htdc') + link('https://example.org/b.htdc')))
+        nine = catalog.bootstrap.literal(document('', TITLE + link('a.htdc') * 9))
+        broken = catalog.bootstrap.literal('<div type="document"')
+        empty = catalog.bootstrap.literal('<div type="document" version="0.6"></div>')
+        self.accepted(catalog.bootstrap.PREFIX + catalog.bootstrap.main(
+            'own s:documents::Store=try_new documents::Store(400000,2000,100);'
+            'own out:htdl::Links=try_new htdl::Links(256);assert(out!=null && out.is_ready());'
+            f'val n:int=htdl::library_links(s,1,{page},out);assert(n==2 && out.size()==2 && !s.has_candidate() && !s.has_active());'
+            '{borrow a:slice<byte>=out.get(0);assert(len(a)==6 && a[0]==97);}'
+            '{borrow b:slice<byte>=out.get(1);assert(len(b)==26 && b[0]==104);}'
+            f'val m:int=htdl::library_links(s,2,{nine},out);assert(m==9 && out.size()==8);'
+            f'val bad:int=htdl::library_links(s,3,{broken},out);assert(bad== -1 && out.size()==0);'
+            f'val none:int=htdl::library_links(s,4,{empty},out);assert(none==0);'
+            'own tiny:htdl::Links=try_new htdl::Links(3);'
+            f'val small:int=htdl::library_links(s,5,{page},tiny);assert(small== -1);'))
+
     def test_pages_with_library_type_are_invalid(self):
         self.parse(document(element('library', '', 'version="0.6"')), 204)
         self.parse(document(element('library', '', 'version="0.6"'), version='0.5'), 203)
