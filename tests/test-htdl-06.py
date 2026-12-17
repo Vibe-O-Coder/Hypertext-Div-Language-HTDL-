@@ -197,7 +197,7 @@ class HTDL06(catalog.Catalog):
     def test_check_library_alone(self):
         self.check(LOJA)
         self.check('\ufeff<!-- c -->' + library('<!-- vazia -->'))
-        self.assertEqual(self.check(library(PRODUTO, version='0.7'), 200)[1], 0)
+        self.assertEqual(self.check(library(PRODUTO, version='0.8'), 200)[1], 0)
         d = self.check(library(component('x-a', element('bogus', 'x'))), 203)
         self.assertEqual(library(component('x-a', element('bogus', 'x'))).encode()[d[1]:d[2]], b'type="bogus"')
         self.check(library(PRODUTO + PRODUTO), 205)
@@ -242,7 +242,7 @@ class HTDL06(catalog.Catalog):
         literal = catalog.bootstrap.literal(document(''))
         lib = catalog.bootstrap.literal(LOJA)
         self.accepted(catalog.bootstrap.PREFIX + catalog.bootstrap.main(
-            'own s:documents::Store=try_new documents::Store(400000,2000,100);assert(htdl::max_kind()==69);'
+            'own s:documents::Store=try_new documents::Store(400000,2000,100);assert(htdl::max_kind()==73);'
             'own libs:htdl::Libraries=try_new htdl::Libraries(4096);assert(libs!=null && libs.is_ready());'
             f'val ok:bool=libs.add({lib});assert(ok && libs.size()==1 && libs.present(0) && libs.largest()=={len(LOJA.encode())});'
             f'assert(htdl::check_library(s,1,{lib}).code==0 && !s.has_candidate() && !s.has_active());'

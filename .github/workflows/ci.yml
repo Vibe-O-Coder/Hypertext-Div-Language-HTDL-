@@ -27,6 +27,7 @@ jobs:
           python3 tests/test-htdl-04-componentes.py
           python3 tests/test-htdl-05.py
           python3 tests/test-htdl-06.py
+          python3 tests/test-htdl-07.py
       - name: Exemplos compilam com este std/htdl.assis
         env:
           ASSIS_PATH: ${{ github.workspace }}

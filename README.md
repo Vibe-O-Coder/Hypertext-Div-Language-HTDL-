@@ -52,6 +52,10 @@ movimento físico no [SansSCript](https://github.com/Vibe-O-Coder/SansSCript-SSC
   os componentes à página (`load_catalog_with`) e confere uma biblioteca
   sozinha (`check_library`). Veja [docs/HTDL-0.6.md](docs/HTDL-0.6.md) e os
   exemplos [65](exemplos/65_loja.htdc) e [66](exemplos/66_documento_06.htdl).
+- **HTDL 0.7:** cenas 3D (`scene`, `model`, `camera`, `light`), com modelos
+  `.glb` ou formas prontas (`shape`); posição, cor e luz ficam no FluxStyle e o
+  movimento no SansSCript. Veja [docs/HTDL-0.7.md](docs/HTDL-0.7.md) e o
+  [exemplo 67](exemplos/67_cena_3d.htdl).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-htdl.md](docs/BIBLIOTECA-htdl.md).
 - **Contratos:** [catálogo 0.1](docs/PERFIL-HTDL-CATALOGO-V1.md) e
   [recuperação no editor](docs/RECUPERACAO-HTDL-EDITOR-V1.md).
@@ -92,6 +96,7 @@ python3 tests/test-htdl-03.py
 python3 tests/test-htdl-04.py
 python3 tests/test-htdl-05.py
 python3 tests/test-htdl-06.py
+python3 tests/test-htdl-07.py
 python3 tests/test-htdl-04-componentes.py
 ```
 

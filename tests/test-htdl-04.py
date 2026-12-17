@@ -107,7 +107,7 @@ class HTDL04(catalog.Catalog):
     def test_query_and_version_api(self):
         literal = catalog.bootstrap.literal(document(ALL))
         self.accepted(catalog.bootstrap.PREFIX + catalog.bootstrap.main(
-            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==69);'
+            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==73);'
             f'assert(htdl::load_catalog(s,1,{literal}).code==0);'
             '{borrow d:documents::Document=s.active_document();'
             'assert(htdl::version(d.nodes())==4 && htdl::version_04(d.nodes()) && !htdl::version_03(d.nodes()));'
