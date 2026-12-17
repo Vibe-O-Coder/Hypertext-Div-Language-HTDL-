@@ -43,6 +43,10 @@ movimento físico no [SansSCript](https://github.com/Vibe-O-Coder/SansSCript-SSC
   várias fontes de mídia, `canvas` para desenhar, `width`/`height` declarados e
   `input` de hora e cor. Veja [docs/HTDL-0.4.md](docs/HTDL-0.4.md) e os exemplos
   [62](exemplos/62_documento_04.htdl) e [63](exemplos/63_componentes.htdl).
+- **HTDL 0.5:** envio de arquivos com privacidade (`input kind="file"`),
+  validação por padrão que nunca trava (`pattern`), imagens responsivas
+  (`source` em `image`) e ligação de bibliotecas de componentes
+  (`components`). Veja [docs/HTDL-0.5.md](docs/HTDL-0.5.md).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-htdl.md](docs/BIBLIOTECA-htdl.md).
 - **Contratos:** [catálogo 0.1](docs/PERFIL-HTDL-CATALOGO-V1.md) e
   [recuperação no editor](docs/RECUPERACAO-HTDL-EDITOR-V1.md).
@@ -81,6 +85,7 @@ python3 tests/test-htdl-recovery.py
 python3 tests/test-htdl-02.py
 python3 tests/test-htdl-03.py
 python3 tests/test-htdl-04.py
+python3 tests/test-htdl-05.py
 python3 tests/test-htdl-04-componentes.py
 ```
 
