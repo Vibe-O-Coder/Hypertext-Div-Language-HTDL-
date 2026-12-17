@@ -47,6 +47,11 @@ movimento físico no [SansSCript](https://github.com/Vibe-O-Coder/SansSCript-SSC
   validação por padrão que nunca trava (`pattern`), imagens responsivas
   (`source` em `image`) e ligação de bibliotecas de componentes
   (`components`). Veja [docs/HTDL-0.5.md](docs/HTDL-0.5.md).
+- **HTDL 0.6:** bibliotecas de componentes (`.htdc`, raiz `library`) que um
+  site inteiro reaproveita; o navegador baixa e entrega o texto, o parser junta
+  os componentes à página (`load_catalog_with`) e confere uma biblioteca
+  sozinha (`check_library`). Veja [docs/HTDL-0.6.md](docs/HTDL-0.6.md) e os
+  exemplos [65](exemplos/65_loja.htdc) e [66](exemplos/66_documento_06.htdl).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-htdl.md](docs/BIBLIOTECA-htdl.md).
 - **Contratos:** [catálogo 0.1](docs/PERFIL-HTDL-CATALOGO-V1.md) e
   [recuperação no editor](docs/RECUPERACAO-HTDL-EDITOR-V1.md).
@@ -86,6 +91,7 @@ python3 tests/test-htdl-02.py
 python3 tests/test-htdl-03.py
 python3 tests/test-htdl-04.py
 python3 tests/test-htdl-05.py
+python3 tests/test-htdl-06.py
 python3 tests/test-htdl-04-componentes.py
 ```
 

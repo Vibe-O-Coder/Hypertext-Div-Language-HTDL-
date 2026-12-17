@@ -146,7 +146,7 @@ class Componentes(catalog.Catalog):
     def test_component_api(self):
         literal = bootstrap.literal(document(element('x-produto', slot('nome', 'Café') + slot('preco', 'R$ 5'), 'a11y-label="Café"'), PRODUTO))
         self.accepted(bootstrap.PREFIX + bootstrap.main(
-            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==68);'
+            'own s:documents::Store=try_new documents::Store(200000,1000,100);assert(htdl::max_kind()==69);'
             f'assert(htdl::load_catalog(s,1,{literal}).code==0);'
             '{borrow d:documents::Document=s.active_document();'
             'val a:doctree::NodeId=htdl::query(d.nodes(),39,utf8(""),new doctree::NodeId());assert(!doctree::absent(a));'
