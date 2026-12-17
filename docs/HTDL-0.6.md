@@ -41,7 +41,7 @@ aceita tudo da [0.5](HTDL-0.5.md).
 ## API
 
 O parser nunca abre arquivos nem rede. O navegador lê os `components` do
-`head`, baixa cada `.htdc` com as regras de endereço do `presentation` e
+`head` com `library_links`, baixa cada `.htdc` com as regras de endereço do `presentation` e
 entrega os textos, na ordem em que aparecem na página.
 
 | Função | O que faz |
@@ -52,6 +52,7 @@ entrega os textos, na ordem em que aparecem na página.
 | `libs.size()`, `present(i)`, `source(i)`, `largest()` | leitura |
 | `htdl::load_catalog_with(loja, instância, página, libs)` | carrega como `load_catalog`, juntando antes da expansão os componentes de cada biblioteca ao `head` |
 | `htdl::stage_catalog_with(loja, instância, página, libs, temporário)` | a mesma coisa sem ativar |
+| `htdl::library_links(loja, instância, página, links)` | só a sintaxe: copia em `htdl::Links` os `src` dos `components` do `head`, em ordem; devolve quantos são (copia até 8) ou -1 com erro de sintaxe; nunca ativa nada |
 | `htdl::check_library(loja, instância, fonte)` | confere um `.htdc` sozinho, com posições do próprio arquivo; sempre descarta o candidato |
 
 A reserva de trabalho usa o maior entre a página e a maior biblioteca. Depois
