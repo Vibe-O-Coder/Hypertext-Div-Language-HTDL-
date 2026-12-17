@@ -1,5 +1,10 @@
 # htdl — parser HTDL e catálogo estático
 
+Continuação de 17/12/2026 (0.6): `version="0.6"` acrescenta `library` (69),
+raiz de um arquivo `.htdc`, e a API `Libraries`, `stage_catalog_with`,
+`load_catalog_with` e `check_library`, com o diagnóstico H208; veja
+[HTDL 0.6](HTDL-0.6.md). O corpo do `Parser` passou a 104 bytes.
+
 Continuação de 17/12/2026 (0.5): `version="0.5"` acrescenta `components` (68),
 `input kind="file"`, as chaves `accept` (55), `max-size` (56) e `pattern` (57)
 e `source` em `image`; veja [HTDL 0.5](HTDL-0.5.md).
@@ -97,7 +102,7 @@ nome/valor; os de texto cobrem a sequência original antes da decodificação.
 Comentários e BOM permanecem na fonte; não criam nós.
 
 O teto de documents inclui fonte, árvore, atributos, spans e metadados.
-`begin_reserved` reserva também Parser (96 bytes de corpo nativo v1), scratch
+`begin_reserved` reserva também Parser (104 bytes de corpo nativo v1), scratch
 de `source_size+16` bytes e vetor de `min(20000, source_size/11+1)` int64s.
 `workspace_bytes` expõe essa reserva. Ela é conservadora e permanece retirada
 do teto do documento depois da liberação do parser. Um ID exige mais de onze

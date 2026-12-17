@@ -1,0 +1,46 @@
+import "std/htdl.assis";
+safe fn main():int{
+    own source:*byte=try_alloc<byte>(4194304);own chunk:*byte=try_alloc<byte>(4096);assert(source!=null && chunk!=null);
+    let count:int=0;
+    while(true){val n:int=read_bytes(chunk,4096);assert(n>=0);if(n==0){break;}
+        assert(n<=4194304-count);for(let i:int=0;i<n;i++){source[count+i]=chunk[i];}count+=n;}
+    own store:documents::Store=try_new documents::Store(64000000,200000,1000000);assert(store!=null);
+    own libs:htdl::Libraries=try_new htdl::Libraries(2097152);assert(libs!=null && libs.is_ready());
+    // Parts separated by byte 0: page, then libraries; a part that is exactly byte 1 is missing.
+    // A first byte 2 means: check the rest as a standalone library.
+    if(count>0 && source[0]==2){
+        val r:htdl::Diagnostic=htdl::check_library(store,1,slice_of(source,1,count-1));
+        print(r.code,r.start,r.end,r.line,r.column,r.end_line,r.end_column);
+        assert(!store.has_active() && !store.has_candidate());return 0;
+    }
+    let page_end:int=0;while(page_end<count && source[page_end]!=0){page_end++;}
+    let at:int=page_end+1;
+    while(at<=count && page_end<count){
+        let e:int=at;while(e<count && source[e]!=0){e++;}
+        if(e-at==1 && source[at]==1){assert(libs.add_missing());}else{assert(libs.add(slice_of(source,at,e-at)));}
+        at=e+1;
+    }
+    val result:htdl::Diagnostic=htdl::load_catalog_with(store,1,slice_of(source,0,page_end),libs);
+    print(result.code,result.start,result.end,result.line,result.column,result.end_line,result.end_column);
+    if(result.code!=0){assert(!store.has_active() && !store.has_candidate());return 0;}
+    borrow tree:doctree::Tree=store.active_document().nodes();
+    let node:doctree::NodeId=tree.root();
+    own encoded:*byte=try_alloc<byte>(page_end*2+4096);assert(encoded!=null);
+    while(!doctree::absent(node)){
+        val parent:doctree::NodeId=tree.parent(node);
+        print(node.slot,tree.kind(node),parent.instance,parent.slot,htdl::span_start(tree,node),htdl::span_end(tree,node),htdl::value_size(tree,node));
+        for(let i:int=0;i<htdl::value_size(tree,node);i++){
+            val c:int=int(htdl::value_byte(tree,node,i));let a:int=c/16;let b:int=c%16;
+            if(a<10){a+=48;}else{a+=87;}if(b<10){b+=48;}else{b+=87;}
+            encoded[i*2]=byte(a);encoded[i*2+1]=byte(b);
+        }
+        print(slice_of(encoded,0,htdl::value_size(tree,node)*2));
+        val child:doctree::NodeId=tree.first_child(node);
+        if(!doctree::absent(child)){node=child;continue;}
+        while(!doctree::absent(node)){
+            val sibling:doctree::NodeId=tree.next_sibling(node);
+            if(!doctree::absent(sibling)){node=sibling;break;}node=tree.parent(node);
+        }
+    }
+    return 0;
+}
