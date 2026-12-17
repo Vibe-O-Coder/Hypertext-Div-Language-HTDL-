@@ -1,5 +1,9 @@
 # htdl — parser HTDL e catálogo estático
 
+Continuação de 17/12/2026 (0.5): `version="0.5"` acrescenta `components` (68),
+`input kind="file"`, as chaves `accept` (55), `max-size` (56) e `pattern` (57)
+e `source` em `image`; veja [HTDL 0.5](HTDL-0.5.md).
+
 Continuação de 14/12/2026 (0.4): `version="0.4"` acrescenta `source` (64) e
 `canvas` (65), as chaves `width` (51) e `height` (52), `input` time/color e
 componentes próprios (`component` 66, `slot` 67, `base` 53). `stage_catalog`,
