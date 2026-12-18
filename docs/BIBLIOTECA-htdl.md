@@ -1,5 +1,9 @@
 # htdl — parser HTDL e catálogo estático
 
+Continuação de 17/12/2026 (0.7): `version="0.7"` acrescenta `scene` (70),
+`model` (71), `camera` (72), `light` (73) e a chave `shape` (58); veja
+[HTDL 0.7](HTDL-0.7.md). `attribute()` passa a aceitar chaves até 58.
+
 Continuação de 17/12/2026 (0.6): `version="0.6"` acrescenta `library` (69),
 raiz de um arquivo `.htdc`, e a API `Libraries`, `stage_catalog_with`,
 `load_catalog_with` e `check_library`, com o diagnóstico H208; veja
